@@ -1,0 +1,9 @@
+solution_id: loyalty-app
+owner: loyalty-team
+tier: 3
+exposure: internal
+data: {classification: restricted, contains_pii: true, encryption_at_rest: true, encryption_in_transit: true, regions: [us-east]}
+api: {fields: [member_id, points]}
+technologies: [java, redis]
+architecture: {new_pattern: true}
+adr: {link: "https://example.org/adr/ADR-042"}

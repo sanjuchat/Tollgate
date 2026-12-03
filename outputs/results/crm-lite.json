@@ -1,0 +1,101 @@
+{
+  "engine_version": "0.1.0",
+  "escalations": [
+    {
+      "rule_id": "SEC-001",
+      "to": "owner:crm-team",
+      "why": "Information requested: data.encryption_in_transit"
+    },
+    {
+      "rule_id": "RES-001",
+      "to": "owner:crm-team",
+      "why": "Information requested: resilience.rto_minutes, resilience.dr_tested"
+    }
+  ],
+  "exceptions_register_sha256": "77531ed121c8043fe69b1eb765a0efe3428b245d2c9e4684e4b25906dfb96255",
+  "gate": "design",
+  "gate_decision": "NEEDS_INFORMATION",
+  "manifest_sha256": "bd601dc34593a90d488f47ac52cd66d9dd5e29fb976bf2d8b77a04c4fe10ecb3",
+  "manual_review_required": [],
+  "prev_hash": "GENESIS",
+  "record_hash": "9d2261dedea942de7c986642fe9bda86e4ad0437e29a2642efec30ad3e4266b6",
+  "results": [
+    {
+      "missing_fields": [
+        "data.encryption_in_transit"
+      ],
+      "outcome": "INSUFFICIENT_INFORMATION",
+      "reason": "Required input is missing; the rule cannot be evaluated",
+      "rule_id": "SEC-001",
+      "rule_version": "1.0.0",
+      "severity": "blocking",
+      "title": "Confidential or restricted data must be encrypted at rest and in transit"
+    },
+    {
+      "outcome": "NOT_APPLICABLE",
+      "reason": "Rule condition not met for this solution",
+      "rule_id": "SEC-002",
+      "rule_version": "1.0.0",
+      "severity": "blocking",
+      "title": "Internet-facing APIs must use OAuth2 or mTLS"
+    },
+    {
+      "outcome": "NOT_APPLICABLE",
+      "reason": "Rule condition not met for this solution",
+      "rule_id": "DATA-001",
+      "rule_version": "1.0.0",
+      "severity": "blocking",
+      "title": "PII must stay in approved regions"
+    },
+    {
+      "outcome": "PASS",
+      "reason": "Check satisfied",
+      "rule_id": "DATA-002",
+      "rule_version": "1.0.0",
+      "severity": "major",
+      "title": "Declared \"no PII\" must be consistent with the API specification"
+    },
+    {
+      "outcome": "PASS",
+      "reason": "Check satisfied",
+      "rule_id": "TECH-001",
+      "rule_version": "1.0.0",
+      "severity": "major",
+      "title": "Only approved technologies may be used"
+    },
+    {
+      "missing_fields": [
+        "resilience.rto_minutes",
+        "resilience.dr_tested"
+      ],
+      "outcome": "INSUFFICIENT_INFORMATION",
+      "reason": "Required input is missing; the rule cannot be evaluated",
+      "rule_id": "RES-001",
+      "rule_version": "1.0.0",
+      "severity": "major",
+      "title": "Tier-1 systems need RTO of 60 minutes or less and a tested DR plan"
+    },
+    {
+      "outcome": "NOT_APPLICABLE",
+      "reason": "Rule condition not met for this solution",
+      "rule_id": "ARCH-001",
+      "rule_version": "1.0.0",
+      "severity": "major",
+      "title": "A new architecture pattern needs a linked ADR"
+    },
+    {
+      "outcome": "NOT_APPLICABLE",
+      "reason": "Rule is not in scope for gate 'design'",
+      "rule_id": "OPS-001",
+      "rule_version": "1.0.0",
+      "severity": "advisory",
+      "title": "SLOs and a runbook must exist before build completes"
+    }
+  ],
+  "ruleset_sha256": "cdedd7becc31c1defed7c596fcaf45a6132552775bc1da49a3434a02b8834a88",
+  "ruleset_version": "1.0.0",
+  "run_id": "02bbca91-1eab-4bff-923d-7731a1776494",
+  "solution_id": "crm-lite",
+  "timestamp_utc": "2026-12-03T12:34:07.918143+00:00",
+  "validation_errors": []
+}

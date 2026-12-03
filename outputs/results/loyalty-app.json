@@ -1,0 +1,93 @@
+{
+  "engine_version": "0.1.0",
+  "escalations": [],
+  "exceptions_register_sha256": "77531ed121c8043fe69b1eb765a0efe3428b245d2c9e4684e4b25906dfb96255",
+  "gate": "design",
+  "gate_decision": "PROCEED_WITH_CONDITIONS",
+  "manifest_sha256": "e4e3dacc9359bb5c3b6f18f8c21ed110400bd25606bb030b763bdeed5857f9d0",
+  "manual_review_required": [
+    {
+      "check": "Reviewer checks ADR quality, options considered and trade-offs.",
+      "rule_id": "ARCH-001"
+    }
+  ],
+  "prev_hash": "9d2261dedea942de7c986642fe9bda86e4ad0437e29a2642efec30ad3e4266b6",
+  "record_hash": "48c98d5aa8b7ee4975f285d366fe8c966e839ff80745ed0665c711f341c5935c",
+  "results": [
+    {
+      "outcome": "PASS",
+      "reason": "Check satisfied",
+      "rule_id": "SEC-001",
+      "rule_version": "1.0.0",
+      "severity": "blocking",
+      "title": "Confidential or restricted data must be encrypted at rest and in transit"
+    },
+    {
+      "outcome": "NOT_APPLICABLE",
+      "reason": "Rule condition not met for this solution",
+      "rule_id": "SEC-002",
+      "rule_version": "1.0.0",
+      "severity": "blocking",
+      "title": "Internet-facing APIs must use OAuth2 or mTLS"
+    },
+    {
+      "approved_by": "chief-data-officer",
+      "conditions": "Monthly progress report to the data protection office.",
+      "exception_id": "EX-2026-014",
+      "expires_on": "2027-03-31",
+      "outcome": "EXCEPTION",
+      "reason": "Check failed but an approved, unexpired exception applies",
+      "rule_id": "DATA-001",
+      "rule_version": "1.0.0",
+      "severity": "blocking",
+      "title": "PII must stay in approved regions"
+    },
+    {
+      "outcome": "NOT_APPLICABLE",
+      "reason": "Rule condition not met for this solution",
+      "rule_id": "DATA-002",
+      "rule_version": "1.0.0",
+      "severity": "major",
+      "title": "Declared \"no PII\" must be consistent with the API specification"
+    },
+    {
+      "outcome": "PASS",
+      "reason": "Check satisfied",
+      "rule_id": "TECH-001",
+      "rule_version": "1.0.0",
+      "severity": "major",
+      "title": "Only approved technologies may be used"
+    },
+    {
+      "outcome": "NOT_APPLICABLE",
+      "reason": "Rule condition not met for this solution",
+      "rule_id": "RES-001",
+      "rule_version": "1.0.0",
+      "severity": "major",
+      "title": "Tier-1 systems need RTO of 60 minutes or less and a tested DR plan"
+    },
+    {
+      "manual_review": "Reviewer checks ADR quality, options considered and trade-offs.",
+      "outcome": "PASS",
+      "reason": "Check satisfied",
+      "rule_id": "ARCH-001",
+      "rule_version": "1.0.0",
+      "severity": "major",
+      "title": "A new architecture pattern needs a linked ADR"
+    },
+    {
+      "outcome": "NOT_APPLICABLE",
+      "reason": "Rule is not in scope for gate 'design'",
+      "rule_id": "OPS-001",
+      "rule_version": "1.0.0",
+      "severity": "advisory",
+      "title": "SLOs and a runbook must exist before build completes"
+    }
+  ],
+  "ruleset_sha256": "cdedd7becc31c1defed7c596fcaf45a6132552775bc1da49a3434a02b8834a88",
+  "ruleset_version": "1.0.0",
+  "run_id": "7e9be92d-6bde-4dce-9b8a-92793e7937b0",
+  "solution_id": "loyalty-app",
+  "timestamp_utc": "2026-12-03T12:34:07.922866+00:00",
+  "validation_errors": []
+}

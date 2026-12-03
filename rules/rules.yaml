@@ -1,0 +1,98 @@
+# Governance-as-code rule set (synthetic, vendor-neutral). Owned by architecture; changed only via pull request.
+ruleset_version: 1.0.0
+rules:
+  - id: SEC-001
+    title: Confidential or restricted data must be encrypted at rest and in transit
+    version: 1.0.0
+    severity: blocking          # blocking | major | advisory
+    gates: [design, pre-build, pre-prod]
+    rationale: Protects sensitive data and meets the security baseline.
+    applies_when: {field: data.classification, in: [confidential, restricted]}
+    check:
+      all:
+        - {field: data.encryption_at_rest, equals: true}
+        - {field: data.encryption_in_transit, equals: true}
+    remediation: Enable encryption at rest and in transit, then update the manifest.
+    escalation: security-architecture
+
+  - id: SEC-002
+    title: Internet-facing APIs must use OAuth2 or mTLS
+    version: 1.0.0
+    severity: blocking
+    gates: [design, pre-build, pre-prod]
+    rationale: Weak authentication on public endpoints is a leading breach cause.
+    applies_when: {field: exposure, equals: internet}
+    check: {field: api.auth, in: [oauth2, mtls]}
+    remediation: Front the API with the gateway and use OAuth2 or mTLS.
+    escalation: security-architecture
+
+  - id: DATA-001
+    title: PII must stay in approved regions
+    version: 1.0.0
+    severity: blocking
+    gates: [design, pre-build, pre-prod]
+    rationale: Data residency and privacy regulation.
+    applies_when: {field: data.contains_pii, equals: true}
+    check: {field: data.regions, subset_of: [eu-west, eu-central, in-central]}
+    remediation: Move PII storage and processing to an approved region.
+    escalation: data-protection-office
+
+  - id: DATA-002
+    title: Declared "no PII" must be consistent with the API specification
+    version: 1.0.0
+    severity: major
+    gates: [design, pre-build]
+    rationale: Cross-check of a self-declared value against a primary source.
+    applies_when: {field: data.contains_pii, equals: false}
+    check: {field: api.fields, none_of: [national_id, ssn, passport_no, date_of_birth, email]}
+    remediation: Correct the manifest or remove the PII fields from the API.
+    escalation: data-protection-office
+
+  - id: TECH-001
+    title: Only approved technologies may be used
+    version: 1.0.0
+    severity: major
+    gates: [design, pre-build]
+    rationale: Limits support cost and security exposure.
+    check: {field: technologies, subset_of: [java, python, postgresql, kafka, mongodb-7, redis, kubernetes]}
+    remediation: Replace unapproved technologies or request an exception.
+    escalation: architecture-review-board
+
+  - id: RES-001
+    title: Tier-1 systems need RTO of 60 minutes or less and a tested DR plan
+    version: 1.0.0
+    severity: major
+    gates: [design, pre-build, pre-prod]
+    rationale: Business continuity for critical services.
+    applies_when: {field: tier, equals: 1}
+    check:
+      all:
+        - {field: resilience.rto_minutes, lte: 60}
+        - {field: resilience.dr_tested, equals: true}
+    remediation: Define the RTO and run a DR test before go-live.
+    escalation: resilience-office
+
+  - id: ARCH-001
+    title: A new architecture pattern needs a linked ADR
+    version: 1.0.0
+    severity: major
+    gates: [design, pre-build]
+    rationale: Decisions must be recorded and reviewable.
+    applies_when: {field: architecture.new_pattern, equals: true}
+    check: {field: adr.link, exists_nonempty: true}
+    manual_review: Reviewer checks ADR quality, options considered and trade-offs.
+    remediation: Link an ADR to the manifest.
+    escalation: architecture-review-board
+
+  - id: OPS-001
+    title: SLOs and a runbook must exist before build completes
+    version: 1.0.0
+    severity: advisory
+    gates: [pre-build, pre-prod]
+    rationale: Operability.
+    check:
+      all:
+        - {field: ops.slo_defined, equals: true}
+        - {field: ops.runbook, equals: true}
+    remediation: Define SLOs and write the runbook.
+    escalation: platform-operations

@@ -1,0 +1,83 @@
+{
+  "engine_version": "0.1.0",
+  "escalations": [],
+  "exceptions_register_sha256": "77531ed121c8043fe69b1eb765a0efe3428b245d2c9e4684e4b25906dfb96255",
+  "gate": "design",
+  "gate_decision": "PROCEED",
+  "manifest_sha256": "a7bce4bac80a225cc87da7c519ccffb895ff006ebfad8c6d721f890d77927062",
+  "manual_review_required": [],
+  "prev_hash": "48c98d5aa8b7ee4975f285d366fe8c966e839ff80745ed0665c711f341c5935c",
+  "record_hash": "aac088096a83a2c44fe11b31bcc0f4dce561aa23a9be29e6694820bbc362b590",
+  "results": [
+    {
+      "outcome": "PASS",
+      "reason": "Check satisfied",
+      "rule_id": "SEC-001",
+      "rule_version": "1.0.0",
+      "severity": "blocking",
+      "title": "Confidential or restricted data must be encrypted at rest and in transit"
+    },
+    {
+      "outcome": "PASS",
+      "reason": "Check satisfied",
+      "rule_id": "SEC-002",
+      "rule_version": "1.0.0",
+      "severity": "blocking",
+      "title": "Internet-facing APIs must use OAuth2 or mTLS"
+    },
+    {
+      "outcome": "NOT_APPLICABLE",
+      "reason": "Rule condition not met for this solution",
+      "rule_id": "DATA-001",
+      "rule_version": "1.0.0",
+      "severity": "blocking",
+      "title": "PII must stay in approved regions"
+    },
+    {
+      "outcome": "PASS",
+      "reason": "Check satisfied",
+      "rule_id": "DATA-002",
+      "rule_version": "1.0.0",
+      "severity": "major",
+      "title": "Declared \"no PII\" must be consistent with the API specification"
+    },
+    {
+      "outcome": "PASS",
+      "reason": "Check satisfied",
+      "rule_id": "TECH-001",
+      "rule_version": "1.0.0",
+      "severity": "major",
+      "title": "Only approved technologies may be used"
+    },
+    {
+      "outcome": "NOT_APPLICABLE",
+      "reason": "Rule condition not met for this solution",
+      "rule_id": "RES-001",
+      "rule_version": "1.0.0",
+      "severity": "major",
+      "title": "Tier-1 systems need RTO of 60 minutes or less and a tested DR plan"
+    },
+    {
+      "outcome": "NOT_APPLICABLE",
+      "reason": "Rule condition not met for this solution",
+      "rule_id": "ARCH-001",
+      "rule_version": "1.0.0",
+      "severity": "major",
+      "title": "A new architecture pattern needs a linked ADR"
+    },
+    {
+      "outcome": "NOT_APPLICABLE",
+      "reason": "Rule is not in scope for gate 'design'",
+      "rule_id": "OPS-001",
+      "rule_version": "1.0.0",
+      "severity": "advisory",
+      "title": "SLOs and a runbook must exist before build completes"
+    }
+  ],
+  "ruleset_sha256": "cdedd7becc31c1defed7c596fcaf45a6132552775bc1da49a3434a02b8834a88",
+  "ruleset_version": "1.0.0",
+  "run_id": "a2d06b2e-1938-4695-b287-f3e920c1d043",
+  "solution_id": "orders-api",
+  "timestamp_utc": "2026-12-03T12:34:07.941012+00:00",
+  "validation_errors": []
+}

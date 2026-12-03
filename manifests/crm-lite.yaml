@@ -1,0 +1,8 @@
+solution_id: crm-lite
+owner: crm-team
+tier: 1
+exposure: internal
+data: {classification: confidential, contains_pii: false, encryption_at_rest: true, regions: [eu-west]}
+api: {fields: [customer_id, segment]}
+technologies: [python, postgresql]
+architecture: {new_pattern: false}

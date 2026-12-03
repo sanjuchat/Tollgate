@@ -1,0 +1,8 @@
+solution_id: orders-api
+owner: orders-team
+tier: 2
+exposure: internet
+data: {classification: confidential, contains_pii: false, encryption_at_rest: true, encryption_in_transit: true, regions: [eu-west]}
+api: {auth: oauth2, fields: [order_id, sku, quantity, status]}
+technologies: [java, postgresql, kafka]
+architecture: {new_pattern: false}

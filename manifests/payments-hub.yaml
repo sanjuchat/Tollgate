@@ -1,0 +1,9 @@
+solution_id: payments-hub
+owner: payments-team
+tier: 1
+exposure: internet
+data: {classification: confidential, contains_pii: false, encryption_at_rest: true, encryption_in_transit: false, regions: [eu-west]}
+api: {auth: basic, fields: [payment_id, amount, national_id, status]}
+technologies: [java, mongodb-3.6, kafka]
+architecture: {new_pattern: false}
+resilience: {rto_minutes: 240, dr_tested: false}

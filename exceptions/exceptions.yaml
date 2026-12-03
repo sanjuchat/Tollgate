@@ -1,0 +1,10 @@
+exceptions:
+  - id: EX-2026-014
+    solution_id: loyalty-app
+    rule_id: DATA-001
+    status: approved
+    approved_by: chief-data-officer
+    approved_on: 2026-11-20
+    expires_on: 2027-03-31
+    justification: Regional vendor migration in progress; data moves to eu-central by Q1 2027.
+    conditions: Monthly progress report to the data protection office.

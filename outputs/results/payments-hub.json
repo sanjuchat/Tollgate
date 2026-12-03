@@ -1,0 +1,119 @@
+{
+  "engine_version": "0.1.0",
+  "escalations": [
+    {
+      "rule_id": "SEC-001",
+      "to": "security-architecture",
+      "why": "Failed rule"
+    },
+    {
+      "rule_id": "SEC-002",
+      "to": "security-architecture",
+      "why": "Failed rule"
+    },
+    {
+      "rule_id": "DATA-002",
+      "to": "data-protection-office",
+      "why": "Failed rule"
+    },
+    {
+      "rule_id": "TECH-001",
+      "to": "architecture-review-board",
+      "why": "Failed rule"
+    },
+    {
+      "rule_id": "RES-001",
+      "to": "resilience-office",
+      "why": "Failed rule"
+    }
+  ],
+  "exceptions_register_sha256": "77531ed121c8043fe69b1eb765a0efe3428b245d2c9e4684e4b25906dfb96255",
+  "gate": "design",
+  "gate_decision": "BLOCKED",
+  "manifest_sha256": "caaed108a2e2db1161bc351b8729ae12d9853cd79224f12299b3ad87e8bf52fc",
+  "manual_review_required": [],
+  "prev_hash": "aac088096a83a2c44fe11b31bcc0f4dce561aa23a9be29e6694820bbc362b590",
+  "record_hash": "8d2e4b194e3a205af82356f588a696cd136bf13bf3be6a374b645216394c4d71",
+  "results": [
+    {
+      "escalate_to": "security-architecture",
+      "outcome": "FAIL",
+      "reason": "Check failed",
+      "remediation": "Enable encryption at rest and in transit, then update the manifest.",
+      "rule_id": "SEC-001",
+      "rule_version": "1.0.0",
+      "severity": "blocking",
+      "title": "Confidential or restricted data must be encrypted at rest and in transit"
+    },
+    {
+      "escalate_to": "security-architecture",
+      "outcome": "FAIL",
+      "reason": "Check failed",
+      "remediation": "Front the API with the gateway and use OAuth2 or mTLS.",
+      "rule_id": "SEC-002",
+      "rule_version": "1.0.0",
+      "severity": "blocking",
+      "title": "Internet-facing APIs must use OAuth2 or mTLS"
+    },
+    {
+      "outcome": "NOT_APPLICABLE",
+      "reason": "Rule condition not met for this solution",
+      "rule_id": "DATA-001",
+      "rule_version": "1.0.0",
+      "severity": "blocking",
+      "title": "PII must stay in approved regions"
+    },
+    {
+      "escalate_to": "data-protection-office",
+      "outcome": "FAIL",
+      "reason": "Check failed",
+      "remediation": "Correct the manifest or remove the PII fields from the API.",
+      "rule_id": "DATA-002",
+      "rule_version": "1.0.0",
+      "severity": "major",
+      "title": "Declared \"no PII\" must be consistent with the API specification"
+    },
+    {
+      "escalate_to": "architecture-review-board",
+      "outcome": "FAIL",
+      "reason": "Check failed",
+      "remediation": "Replace unapproved technologies or request an exception.",
+      "rule_id": "TECH-001",
+      "rule_version": "1.0.0",
+      "severity": "major",
+      "title": "Only approved technologies may be used"
+    },
+    {
+      "escalate_to": "resilience-office",
+      "outcome": "FAIL",
+      "reason": "Check failed",
+      "remediation": "Define the RTO and run a DR test before go-live.",
+      "rule_id": "RES-001",
+      "rule_version": "1.0.0",
+      "severity": "major",
+      "title": "Tier-1 systems need RTO of 60 minutes or less and a tested DR plan"
+    },
+    {
+      "outcome": "NOT_APPLICABLE",
+      "reason": "Rule condition not met for this solution",
+      "rule_id": "ARCH-001",
+      "rule_version": "1.0.0",
+      "severity": "major",
+      "title": "A new architecture pattern needs a linked ADR"
+    },
+    {
+      "outcome": "NOT_APPLICABLE",
+      "reason": "Rule is not in scope for gate 'design'",
+      "rule_id": "OPS-001",
+      "rule_version": "1.0.0",
+      "severity": "advisory",
+      "title": "SLOs and a runbook must exist before build completes"
+    }
+  ],
+  "ruleset_sha256": "cdedd7becc31c1defed7c596fcaf45a6132552775bc1da49a3434a02b8834a88",
+  "ruleset_version": "1.0.0",
+  "run_id": "82719bd3-58eb-4d05-9b6c-d88a8458051d",
+  "solution_id": "payments-hub",
+  "timestamp_utc": "2026-12-03T12:34:07.968899+00:00",
+  "validation_errors": []
+}
